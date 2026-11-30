@@ -4,15 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Beatline Drift</title>
-    <script type="module" crossorigin src="./assets/index-BNpTh0Rf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BXcwmkgq.css">
+    <script type="module" crossorigin src="./assets/index-HAiQDxcP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGU5MUyv.css">
   </head>
-  <body>
+  <body class="theme-MIDNIGHT">
     <div id="game-wrapper">
       <canvas id="gameCanvas"></canvas>
 
       <!-- Панель быстрых кнопок поверх игры -->
       <div class="hud-actions" id="hud-actions">
+        <button class="icon-btn" id="theme-btn" title="Сменить тему (OLED / Pastel / Paper)">🌓</button>
         <button class="icon-btn" id="mute-btn" title="Звук">🔊</button>
         <button class="icon-btn hidden" id="pause-btn" title="Пауза (P / Esc)">⏸</button>
         <button class="icon-btn hidden" id="home-btn" title="На главный экран">🏠</button>
@@ -27,14 +28,21 @@
 
         <h1 id="overlay-title">BEATLINE DRIFT</h1>
         <p id="overlay-desc">
-          Дрифтуй и прыгай <b>в такт биту</b>, заряжай Shockwave x8!
+          Дрифтуй и прыгай <b>в такт биту</b>, обгоняй призрака и заряжай Shockwave x8!
         </p>
+
+        <!-- Достижения -->
+        <div class="achievements-bar" id="achievements-bar">
+          <span class="ach-badge" id="ach-x8" title="Набить комбо x8">⚡ x8 WAVE</span>
+          <span class="ach-badge" id="ach-air" title="Перепрыгнуть 5 лазеров за заезд">🦘 5 LASERS</span>
+          <span class="ach-badge" id="ach-dnb" title="Дойти до 146 BPM">🔥 146 BPM</span>
+        </div>
 
         <!-- Выбор режима игры (2x2) -->
         <div class="mode-grid" id="mode-tabs">
           <button class="mode-tab active" data-mode="SOLO">
             <span class="mode-title">SOLO ARCADE</span>
-            <span class="mode-sub">На рекорд + Боссы</span>
+            <span class="mode-sub">На рекорд + Призрак</span>
           </button>
           <button class="mode-tab" data-mode="DUEL">
             <span class="mode-title">1 vs 1 DUEL</span>
@@ -50,7 +58,7 @@
           </button>
         </div>
 
-        <!-- Выбор болида с цветовым акцентом -->
+        <!-- Выбор болида -->
         <div class="car-selector" id="car-selector">
           <div class="car-card active" data-car="PULSE" style="--car-color: #64ffda">
             <div class="car-dot"></div>
@@ -75,11 +83,12 @@
           </div>
         </div>
 
-        <!-- Настройка темпа Tap-to-BPM -->
+        <!-- Настройка темпа и тональности -->
         <div class="bpm-bar">
-          <button class="tap-btn" id="tap-bpm-btn" type="button">TAP TEMPO</button>
-          <span class="bpm-label" id="bpm-label">AUTO BPM (112 → 146)</span>
+          <button class="tap-btn" id="tap-bpm-btn" type="button">TAP BPM</button>
+          <span class="bpm-label" id="bpm-label">AUTO (112→146)</span>
           <button class="reset-bpm-btn hidden" id="reset-bpm-btn" type="button">↺</button>
+          <button class="key-btn" id="key-btn" type="button" title="Тональность синтезатора">KEY: Am</button>
         </div>
 
         <button class="primary-btn" id="start-btn">СТАРТ ЗАЕЗДА</button>
