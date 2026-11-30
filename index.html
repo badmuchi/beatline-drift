@@ -4,35 +4,88 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Beatline Drift</title>
-    <script type="module" crossorigin src="./assets/index-CnLJ9zDD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-8QuK7Pt-.css">
+    <script type="module" crossorigin src="./assets/index-BNpTh0Rf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BXcwmkgq.css">
   </head>
   <body>
     <div id="game-wrapper">
       <canvas id="gameCanvas"></canvas>
+
+      <!-- Панель быстрых кнопок поверх игры -->
+      <div class="hud-actions" id="hud-actions">
+        <button class="icon-btn" id="mute-btn" title="Звук">🔊</button>
+        <button class="icon-btn hidden" id="pause-btn" title="Пауза (P / Esc)">⏸</button>
+        <button class="icon-btn hidden" id="home-btn" title="На главный экран">🏠</button>
+      </div>
+
+      <!-- Стартовый экран / Итоги заезда -->
       <div id="ui-overlay">
+        <div class="top-stats">
+          <span class="rank-pill" id="pilot-rank">RANK: ROOKIE</span>
+          <span class="record-pill" id="home-record">BEST: 0</span>
+        </div>
+
         <h1 id="overlay-title">BEATLINE DRIFT</h1>
         <p id="overlay-desc">
-          Выбери болид, попадай <b>в такт биту</b> и разгоняй трек до 146 BPM!
+          Дрифтуй и прыгай <b>в такт биту</b>, заряжай Shockwave x8!
         </p>
 
+        <!-- Выбор режима игры (2x2) -->
+        <div class="mode-grid" id="mode-tabs">
+          <button class="mode-tab active" data-mode="SOLO">
+            <span class="mode-title">SOLO ARCADE</span>
+            <span class="mode-sub">На рекорд + Боссы</span>
+          </button>
+          <button class="mode-tab" data-mode="DUEL">
+            <span class="mode-title">1 vs 1 DUEL</span>
+            <span class="mode-sub">2 игрока на экране</span>
+          </button>
+          <button class="mode-tab" data-mode="SPRINT">
+            <span class="mode-title">SPRINT 60s</span>
+            <span class="mode-sub">Макс. очков за минуту</span>
+          </button>
+          <button class="mode-tab" data-mode="ZEN">
+            <span class="mode-title">ZEN FLOW</span>
+            <span class="mode-sub">Без столкновений</span>
+          </button>
+        </div>
+
+        <!-- Выбор болида с цветовым акцентом -->
         <div class="car-selector" id="car-selector">
-          <div class="car-card active" data-car="PULSE">
-            <div class="car-name">PULSE-01</div>
-            <div class="car-spec">Баланс • Окно ±145мс</div>
+          <div class="car-card active" data-car="PULSE" style="--car-color: #64ffda">
+            <div class="car-dot"></div>
+            <div class="car-info">
+              <div class="car-name">PULSE-01</div>
+              <div class="car-spec">Баланс • Окно ±145мс</div>
+            </div>
           </div>
-          <div class="car-card" data-car="PHANTOM">
-            <div class="car-name">PHANTOM-X</div>
-            <div class="car-spec">Магнит сфер • Очки x1.5 • ±110мс</div>
+          <div class="car-card" data-car="PHANTOM" style="--car-color: #b388ff">
+            <div class="car-dot"></div>
+            <div class="car-info">
+              <div class="car-name">PHANTOM-X</div>
+              <div class="car-spec">Магнит сфер • Очки x1.5 • ±110мс</div>
+            </div>
           </div>
-          <div class="car-card" data-car="TITAN">
-            <div class="car-name">TITAN-V8</div>
-            <div class="car-spec">Щит на x6 • Широкий бит ±185мс</div>
+          <div class="car-card" data-car="TITAN" style="--car-color: #ff9e80">
+            <div class="car-dot"></div>
+            <div class="car-info">
+              <div class="car-name">TITAN-V8</div>
+              <div class="car-spec">Щит на x6 • Широкий бит ±185мс</div>
+            </div>
           </div>
         </div>
 
-        <button id="start-btn">СТАРТ ЗАЕЗДА</button>
-        <div class="controls-hint">←/→: дрифт • Пробел/↑: прыжок • P/Esc: пауза</div>
+        <!-- Настройка темпа Tap-to-BPM -->
+        <div class="bpm-bar">
+          <button class="tap-btn" id="tap-bpm-btn" type="button">TAP TEMPO</button>
+          <span class="bpm-label" id="bpm-label">AUTO BPM (112 → 146)</span>
+          <button class="reset-bpm-btn hidden" id="reset-bpm-btn" type="button">↺</button>
+        </div>
+
+        <button class="primary-btn" id="start-btn">СТАРТ ЗАЕЗДА</button>
+        <div class="controls-hint" id="controls-hint">
+          ←/→ или A/D: дрифт • Пробел/↑/W: прыжок • P: пауза
+        </div>
       </div>
     </div>
   </body>
